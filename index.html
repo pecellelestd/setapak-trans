@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Setapak Trans Jember - Perjalanan Nyaman & Aman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: "#D4A418",
+              goldLight: "#F5D251",
+              goldDark: "#9A7812",
+              dark: "#0A0A0A",
+              darkCard: "#141414",
+              darkBorder: "#2A2A2A",
+              graySoft: "#8A8A8A",
+              grayLight: "#B8B8B8",
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #0a0a0a;
+        color: #ffffff;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+      }
+
+      .font-display {
+        font-family: "Playfair Display", serif;
+      }
+
+      .hero-gradient {
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 50% -20%,
+            rgba(212, 164, 24, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 80% 60%,
+            rgba(212, 164, 24, 0.08) 0%,
+            transparent 50%
+          ),
+          linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%);
+      }
+
+      .text-gold-gradient {
+        background: linear-gradient(
+          135deg,
+          #f5d251 0%,
+          #d4a418 50%,
+          #9a7812 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* TYPING EFFECT - TRULY CENTERED */
+      .typing-container {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .typing-text {
+        color: #d4a418;
+        border-right: 3px solid #d4a418;
+        padding-right: 8px;
+        white-space: nowrap;
+        animation: blink-caret 0.75s step-end infinite;
+        text-align: center;
+      }
+
+      .typing-text.idle {
+        border-right-color: transparent;
+        animation: none;
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #d4a418;
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .shimmer-btn {
+        background: linear-gradient(
+          90deg,
+          #d4a418 0%,
+          #f5d251 25%,
+          #d4a418 50%,
+          #f5d251 75%,
+          #d4a418 100%
+        );
+        background-size: 200% auto;
+        animation: shimmer 3s linear infinite;
+      }
+
+      /* SCROLL REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.4s;
+      }
+      .reveal-delay-5 {
+        transition-delay: 0.5s;
+      }
+
+      /* CARD HOVER */
+      .fleet-card {
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+      }
+
+      .fleet-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(212, 164, 24, 0.15);
+      }
+
+      .fleet-card:hover .fleet-img {
+        transform: scale(1.05);
+      }
+
+      .fleet-img {
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* BUTTONS */
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 40px rgba(212, 164, 24, 0.4);
+      }
+
+      .fleet-btn-wa {
+        background: #d4a418;
+        color: #0a0a0a;
+        transition: all 0.3s ease;
+      }
+
+      .fleet-btn-wa:hover {
+        background: #f5d251;
+        transform: translateY(-2px);
+      }
+
+      .fleet-btn-ig {
+        background: #1a1a1a;
+        border: 1px solid #3a3a3a;
+        color: #ffffff;
+        transition: all 0.3s ease;
+      }
+
+      .fleet-btn-ig:hover {
+        border-color: #d4a418;
+        color: #d4a418;
+        transform: translateY(-2px);
+      }
+
+      /* PULSE WRAPPER */
+      .pulse-wrapper {
+        position: relative;
+      }
+
+      .pulse-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 12px;
+        background: #d4a418;
+        animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        z-index: -1;
+      }
+
+      /* MOBILE MENU */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+
+      /* MODAL STYLES */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: #141414;
+        border: 1px solid #2a2a2a;
+        border-radius: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+        transform: scale(0.9) translateY(20px);
+        transition: all 0.3s ease;
+      }
+
+      .modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+      }
+
+      /* FEATURE BADGE */
+      .feature-badge {
+        background: rgba(212, 164, 24, 0.1);
+        border: 1px solid rgba(212, 164, 24, 0.3);
+        color: #d4a418;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* SERVICE ITEM */
+      .service-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #2a2a2a;
+      }
+
+      .service-item:last-child {
+        border-bottom: none;
+      }
+
+      .service-icon {
+        width: 20px;
+        height: 20px;
+        color: #d4a418;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* REDUCED MOTION */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d4a418;
+        border-radius: 4px;
+      }
+
+      .no-underline {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Top Banner -->
+    <div
+      class="bg-gradient-to-r from-goldDark via-gold to-goldDark py-3 px-4 text-center"
+    >
+      <p class="text-dark font-semibold text-sm md:text-base">
+        Promo Spesial Bulan Ramadhan - Diskon Hingga 20% untuk Perjalanan Mudik
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      class="sticky top-0 z-50 bg-dark/95 backdrop-blur-md border-b border-darkBorder"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 bg-gold rounded-lg flex items-center justify-center"
+          >
+            <svg
+              class="w-6 h-6 text-dark"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+              />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg text-gold"
+              >Setapak Trans</span
+            >
+            <span class="block text-xs text-graySoft -mt-1">Jember</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#armada"
+            class="text-grayLight hover:text-gold transition-colors text-sm font-medium"
+            >Armada</a
+          >
+          <a
+            href="#layanan"
+            class="text-grayLight hover:text-gold transition-colors text-sm font-medium"
+            >Layanan</a
+          >
+          <a
+            href="#keunggulan"
+            class="text-grayLight hover:text-gold transition-colors text-sm font-medium"
+            >Keunggulan</a
+          >
+        </div>
+
+        <a
+          href="https://wa.me/6285161090625"
+          target="_blank"
+          class="btn-primary bg-gold text-dark font-semibold px-5 py-2.5 rounded-lg text-sm flex items-center gap-2 no-underline"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+          <span>Hubungi Kami</span>
+        </a>
+
+        <button id="menuBtn" class="md:hidden text-white p-2">
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="mobile-menu fixed inset-y-0 right-0 w-64 bg-darkCard border-l border-darkBorder z-50 p-6"
+    >
+      <button
+        id="closeMenu"
+        class="absolute top-4 right-4 text-graySoft hover:text-white"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+      <div class="flex flex-col gap-6 mt-12">
+        <a
+          href="#armada"
+          class="text-grayLight hover:text-gold transition-colors font-medium"
+          >Armada</a
+        >
+        <a
+          href="#layanan"
+          class="text-grayLight hover:text-gold transition-colors font-medium"
+          >Layanan</a
+        >
+        <a
+          href="#keunggulan"
+          class="text-grayLight hover:text-gold transition-colors font-medium"
+          >Keunggulan</a
+        >
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-gradient min-h-[90vh] flex items-center relative overflow-hidden"
+    >
+      <div
+        class="absolute top-20 left-10 w-72 h-72 bg-gold/5 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-20 right-10 w-96 h-96 bg-gold/5 rounded-full blur-3xl"
+      ></div>
+
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 relative z-10 w-full">
+        <div class="text-center max-w-3xl mx-auto">
+          <div
+            class="reveal inline-flex items-center gap-2 bg-darkCard border border-darkBorder rounded-full px-4 py-2 mb-8"
+          >
+            <span class="w-2 h-2 bg-gold rounded-full animate-pulse"></span>
+            <span class="text-sm text-grayLight"
+              >Transportasi Nyaman Jember</span
+            >
+          </div>
+
+          <!-- Typing Effect - TRULY CENTERED -->
+          <div class="reveal typing-container mb-2">
+            <span
+              id="typingText"
+              class="typing-text font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight"
+            ></span>
+          </div>
+
+          <h1
+            class="reveal reveal-delay-1 font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 text-white"
+          >
+            Dalam Satu Waktu & Tujuan
+          </h1>
+
+          <p
+            class="reveal reveal-delay-2 text-lg md:text-xl text-grayLight max-w-2xl mx-auto mb-8 leading-relaxed"
+          >
+            Armada pilihan, pelayanan ramah, dan kenyamanan untuk setiap
+            perjalanan Anda.
+          </p>
+
+          <div
+            class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center items-center mb-6"
+          >
+            <a
+              href="https://wa.me/6285161090625"
+              target="_blank"
+              class="shimmer-btn btn-primary w-full sm:w-auto text-dark font-bold px-8 py-4 rounded-xl text-lg flex items-center justify-center gap-3 no-underline"
+            >
+              <span>Cek Harga Spesial Ramadhan</span>
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <p class="reveal reveal-delay-4 text-sm text-graySoft">
+            Respons cepat dalam 5 menit. Tanpa komisi tambahan.
+          </p>
+
+          <div
+            class="reveal reveal-delay-5 grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-darkBorder max-w-xl mx-auto"
+          >
+            <div class="text-center">
+              <div
+                class="font-display text-3xl md:text-4xl font-bold text-gold"
+              >
+                500+
+              </div>
+              <div class="text-xs md:text-sm text-graySoft mt-1">
+                Pelanggan Puas
+              </div>
+            </div>
+            <div class="text-center border-x border-darkBorder">
+              <div
+                class="font-display text-3xl md:text-4xl font-bold text-gold"
+              >
+                10+
+              </div>
+              <div class="text-xs md:text-sm text-graySoft mt-1">
+                Unit Armada
+              </div>
+            </div>
+            <div class="text-center">
+              <div
+                class="font-display text-3xl md:text-4xl font-bold text-gold"
+              >
+                24/7
+              </div>
+              <div class="text-xs md:text-sm text-graySoft mt-1">Layanan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <svg
+          class="w-6 h-6 text-gold"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="armada" class="py-20 md:py-28 bg-dark relative">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <span
+            class="reveal inline-block text-gold text-sm font-semibold tracking-wider uppercase mb-4"
+            >Armada Andalan</span
+          >
+          <h2
+            class="reveal reveal-delay-1 font-display text-3xl md:text-5xl font-bold mb-4"
+          >
+            Pilihan Kendaraan Terbaik
+          </h2>
+          <p class="reveal reveal-delay-2 text-grayLight max-w-xl mx-auto">
+            Klik untuk melihat fitur dan layanan armada.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="fleetGrid">
+          <!-- Card 1 - Premio -->
+          <div
+            class="reveal fleet-card bg-darkCard border border-darkBorder rounded-2xl overflow-hidden"
+            onclick="openModal('premio')"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-gradient-to-br from-gold/10 to-transparent"
+            >
+              <img
+                src="https://mowonline.biz.id/gambarbebas/20260228-065110_1.jpg"
+                alt="Hiace Premio"
+                class="fleet-img w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold">Hiace Premio</h3>
+                <span
+                  class="bg-gold/20 text-gold text-xs font-semibold px-3 py-1 rounded-full"
+                  >Premium</span
+                >
+              </div>
+              <p class="text-graySoft text-sm mb-4">
+                Kenyamanan maksimal 12 penumpang, cocok untuk rombongan.
+              </p>
+              <div class="flex items-center gap-4 text-xs text-grayLight mb-3">
+                <span>12 Seat</span>
+                <span>AC Dingin</span>
+              </div>
+              <div class="text-center">
+                <span class="text-gold text-sm font-medium"
+                  >Klik untuk detail ?</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 - Commuter -->
+          <div
+            class="reveal reveal-delay-1 fleet-card bg-darkCard border border-darkBorder rounded-2xl overflow-hidden"
+            onclick="openModal('commuter')"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-gradient-to-br from-gold/10 to-transparent"
+            >
+              <img
+                src="https://mowonline.biz.id/gambarbebas/20260228-065110_2.jpg"
+                alt="Hiace Commuter"
+                class="fleet-img w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold">Hiace Commuter</h3>
+                <span
+                  class="bg-white/10 text-grayLight text-xs font-semibold px-3 py-1 rounded-full"
+                  >Populer</span
+                >
+              </div>
+              <p class="text-graySoft text-sm mb-4">
+                Pilihan terbaik untuk perjalanan jarak jauh, kapasitas 15
+                penumpang.
+              </p>
+              <div class="flex items-center gap-4 text-xs text-grayLight mb-3">
+                <span>15 Seat</span>
+                <span>AC Dingin</span>
+              </div>
+              <div class="text-center">
+                <span class="text-gold text-sm font-medium"
+                  >Klik untuk detail ?</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 - Alphard -->
+          <div
+            class="reveal reveal-delay-2 fleet-card bg-darkCard border border-darkBorder rounded-2xl overflow-hidden"
+            onclick="openModal('alphard')"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-gradient-to-br from-gold/10 to-transparent"
+            >
+              <img
+                src="https://mowonline.biz.id/gambarbebas/20260228-065110_5.jpg"
+                alt="Toyota Alphard"
+                class="fleet-img w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold">Toyota Alphard</h3>
+                <span
+                  class="bg-gold/20 text-gold text-xs font-semibold px-3 py-1 rounded-full"
+                  >VVIP</span
+                >
+              </div>
+              <p class="text-graySoft text-sm mb-4">
+                Kemewahan untuk perjalanan bisnis dan momen istimewa.
+              </p>
+              <div class="flex items-center gap-4 text-xs text-grayLight mb-3">
+                <span>7 Seat</span>
+                <span>Premium</span>
+              </div>
+              <div class="text-center">
+                <span class="text-gold text-sm font-medium"
+                  >Klik untuk detail ?</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 - Innova -->
+          <div
+            class="reveal reveal-delay-3 fleet-card bg-darkCard border border-darkBorder rounded-2xl overflow-hidden"
+            onclick="openModal('innova')"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-gradient-to-br from-gold/10 to-transparent"
+            >
+              <img
+                src="https://mowonline.biz.id/gambarbebas/20260228-065110_4.jpg"
+                alt="Innova Reborn"
+                class="fleet-img w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold">Innova Reborn</h3>
+                <span
+                  class="bg-white/10 text-grayLight text-xs font-semibold px-3 py-1 rounded-full"
+                  >Best Value</span
+                >
+              </div>
+              <p class="text-graySoft text-sm mb-4">
+                Nyaman dan terjangkau untuk perjalanan keluarga maupun dinas.
+              </p>
+              <div class="flex items-center gap-4 text-xs text-grayLight mb-3">
+                <span>7 Seat</span>
+                <span>AC Dingin</span>
+              </div>
+              <div class="text-center">
+                <span class="text-gold text-sm font-medium"
+                  >Klik untuk detail ?</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 - Avanza -->
+          <div
+            class="reveal reveal-delay-4 fleet-card bg-darkCard border border-darkBorder rounded-2xl overflow-hidden"
+            onclick="openModal('avanza')"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-gradient-to-br from-gold/10 to-transparent"
+            >
+              <img
+                src="https://mowonline.biz.id/gambarbebas/20260228-065110_3.jpg"
+                alt="Avanza/Xenia"
+                class="fleet-img w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold">Avanza/Xenia</h3>
+                <span
+                  class="bg-white/10 text-grayLight text-xs font-semibold px-3 py-1 rounded-full"
+                  >Ekonomis</span
+                >
+              </div>
+              <p class="text-graySoft text-sm mb-4">
+                Pilihan hemat untuk perjalanan ringkas dengan kenyamanan
+                terjaga.
+              </p>
+              <div class="flex items-center gap-4 text-xs text-grayLight mb-3">
+                <span>7 Seat</span>
+                <span>Hemat</span>
+              </div>
+              <div class="text-center">
+                <span class="text-gold text-sm font-medium"
+                  >Klik untuk detail ?</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Card -->
+          <div
+            class="reveal reveal-delay-5 fleet-card bg-gradient-to-br from-gold/20 to-gold/5 border border-gold/30 rounded-2xl p-6 flex flex-col justify-center items-center text-center"
+            style="cursor: default"
+          >
+            <div
+              class="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-gold"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2">
+              Butuh Armada Lain?
+            </h3>
+            <p class="text-graySoft text-sm mb-4">
+              Hubungi kami untuk kebutuhan armada khusus.
+            </p>
+            <div class="flex gap-3 w-full">
+              <a
+                href="https://wa.me/6285161090625"
+                target="_blank"
+                class="fleet-btn-wa flex-1 font-semibold px-4 py-2.5 rounded-lg text-sm flex items-center justify-center gap-2 no-underline"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                <span>Chat WA</span>
+              </a>
+              <a
+                href="https://instagram.com/setapak.transjember"
+                target="_blank"
+                class="fleet-btn-ig flex-1 font-semibold px-4 py-2.5 rounded-lg text-sm flex items-center justify-center gap-2 no-underline"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z"
+                  />
+                </svg>
+                <span>DM IG</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section
+      id="layanan"
+      class="py-20 md:py-28 bg-gradient-to-b from-dark to-darkCard relative"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <span
+            class="reveal inline-block text-gold text-sm font-semibold tracking-wider uppercase mb-4"
+            >Layanan Kami</span
+          >
+          <h2
+            class="reveal reveal-delay-1 font-display text-3xl md:text-5xl font-bold mb-4"
+          >
+            Untuk Setiap Kebutuhan Perjalanan
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div
+            class="reveal bg-darkCard border border-darkBorder rounded-2xl p-8 hover:border-gold/50 transition-all"
+          >
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Perjalanan Dinas & Bisnis
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Tepat waktu dan profesional untuk kebutuhan bisnis Anda.
+            </p>
+          </div>
+          <div
+            class="reveal reveal-delay-1 bg-darkCard border border-darkBorder rounded-2xl p-8 hover:border-gold/50 transition-all"
+          >
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Wisata Keluarga & Religi
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Perjalanan berkesan bersama orang tersayang.
+            </p>
+          </div>
+          <div
+            class="reveal reveal-delay-2 bg-darkCard border border-darkBorder rounded-2xl p-8 hover:border-gold/50 transition-all"
+          >
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Private Trip & Charter
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Privasi untuk kebutuhan khusus dengan rute fleksibel.
+            </p>
+          </div>
+          <div
+            class="reveal reveal-delay-3 bg-gradient-to-br from-gold/10 to-transparent border border-gold/30 rounded-2xl p-8 relative"
+          >
+            <span
+              class="absolute top-4 right-4 bg-gold text-dark text-xs font-bold px-3 py-1 rounded-full"
+              >PROMO</span
+            >
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Layanan Mudik Ramadhan
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Pulang kampung dengan aman dan nyaman.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="keunggulan" class="py-20 md:py-28 bg-darkCard relative">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <span
+            class="reveal inline-block text-gold text-sm font-semibold tracking-wider uppercase mb-4"
+            >Mengapa Memilih Kami</span
+          >
+          <h2
+            class="reveal reveal-delay-1 font-display text-3xl md:text-5xl font-bold mb-4"
+          >
+            Pengalaman Perjalanan Nyaman
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+          <div class="reveal text-center">
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Armada Premium & Terawat
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Unit selalu dalam kondisi prima, bersih, dan wangi.
+            </p>
+          </div>
+          <div class="reveal reveal-delay-1 text-center">
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Fasilitas Hiburan Terlengkap
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Karaoke, Smart TV, dan Port Charger di setiap unit.
+            </p>
+          </div>
+          <div class="reveal reveal-delay-2 text-center">
+            <h3 class="font-display text-xl font-bold mb-3 text-gold">
+              Driver Profesional
+            </h3>
+            <p class="text-graySoft leading-relaxed">
+              Mitra perjalanan berpengalaman dan menguasai rute Jawa-Bali.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-20 md:py-28 bg-dark relative overflow-hidden">
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-gold/10 to-transparent"
+      ></div>
+
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <span
+          class="reveal inline-block text-gold text-sm font-semibold tracking-wider uppercase mb-4"
+          >Siap Memulai Perjalanan?</span
+        >
+        <h2
+          class="reveal reveal-delay-1 font-display text-3xl md:text-5xl font-bold mb-6"
+        >
+          Ke Mana Pun Tujuan Anda, <br class="hidden md:block" />
+          <span class="text-gold-gradient"
+            >Percayakan Langkah Anda Bersama Kami</span
+          >
+        </h2>
+
+        <div class="reveal reveal-delay-3 flex flex-col items-center">
+          <div class="pulse-wrapper">
+            <a
+              href="https://wa.me/6285161090625"
+              target="_blank"
+              class="shimmer-btn btn-primary inline-flex items-center gap-3 text-dark font-bold px-10 py-5 rounded-xl text-lg no-underline"
+            >
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              <span>Cek Ketersediaan via Chat</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div
+          class="reveal reveal-delay-5 grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-12 border-t border-darkBorder"
+        >
+          <div class="flex items-center justify-center gap-2">
+            <div
+              class="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-gold"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-graySoft">WhatsApp</div>
+              <div class="text-white font-medium text-sm">0851-6109-0625</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <div
+              class="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-gold"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z"
+                />
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-graySoft">Instagram</div>
+              <div class="text-white font-medium text-sm">
+                @setapak.transjember
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <div
+              class="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-gold"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"
+                />
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-graySoft">TikTok</div>
+              <div class="text-white font-medium text-sm">
+                @setapaktrasjember
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <div
+              class="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-gold"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-graySoft">Lokasi</div>
+              <div class="text-white font-medium text-sm">Jember, Jatim</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkCard border-t border-darkBorder py-8">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <p class="text-sm text-graySoft">
+          Bepergian dengan nyaman, dalam satu waktu dan tujuan.
+        </p>
+        <p class="text-xs text-graySoft mt-2">2025 Setapak Trans Jember.</p>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/6285161090625"
+      target="_blank"
+      class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-all hover:scale-110 no-underline"
+    >
+      <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+
+    <!-- MODAL -->
+    <div id="fleetModal" class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <!-- Modal Header with Image -->
+        <div class="relative">
+          <button
+            onclick="closeModalBtn()"
+            class="absolute top-4 right-4 z-10 w-10 h-10 bg-dark/80 rounded-full flex items-center justify-center text-white hover:bg-dark transition-colors"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+
+          <!-- Image 4:5 ratio -->
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
+            <img
+              id="modalImgSrc"
+              src=""
+              alt=""
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <div
+            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-darkCard via-darkCard/80 to-transparent p-6 pt-16"
+          >
+            <span
+              id="modalBadge"
+              class="bg-gold text-dark text-xs font-bold px-3 py-1 rounded-full"
+            ></span>
+            <h2
+              id="modalTitle"
+              class="font-display text-2xl md:text-3xl font-bold mt-2"
+            ></h2>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6">
+          <p id="modalDesc" class="text-graySoft mb-6"></p>
+
+          <!-- Fitur Section -->
+          <div class="mb-6">
+            <h3
+              class="font-semibold text-lg mb-4 flex items-center gap-2 text-gold"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              Fitur Kendaraan
+            </h3>
+            <div id="modalFeatures" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Layanan Section -->
+          <div class="mb-6">
+            <h3
+              class="font-semibold text-lg mb-4 flex items-center gap-2 text-gold"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+              Layanan Termasuk
+            </h3>
+            <div id="modalServices" class="bg-dark/50 rounded-xl p-4"></div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex gap-3">
+            <a
+              id="modalWA"
+              href="#"
+              target="_blank"
+              class="fleet-btn-wa flex-1 font-semibold px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2 no-underline"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              <span>Booking via WhatsApp</span>
+            </a>
+            <a
+              href="https://instagram.com/setapak.transjember"
+              target="_blank"
+              class="fleet-btn-ig flex-1 font-semibold px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2 no-underline"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z"
+                />
+              </svg>
+              <span>DM Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== FLEET DATA =====
+      var fleetData = {
+        premio: {
+          title: "Toyota Hiace Premio",
+          badge: "PREMIUM",
+          image: "https://mowonline.biz.id/gambarbebas/20260228-065110_1.jpg",
+          desc: "Van premium dengan kenyamanan kelas eksekutif. Ideal untuk rombongan bisnis atau keluarga besar yang mengutamakan kenyamanan perjalanan jarak jauh. Kursi empuk dan ruang kabin lega membuat perjalanan terasa singkat.",
+          features: [
+            "AC Double Blower Dingin",
+            "Kursi Premium Reclining",
+            "Audio System",
+            "Port Charger USB",
+            "Kabin Lega",
+            "Jok Empuk",
+          ],
+          services: [
+            "Driver Profesional",
+            "BBM Tersedia",
+            "Air Mineral",
+            "Gratis Penjemputan",
+            "Bisa Antre BBM",
+          ],
+        },
+        commuter: {
+          title: "Toyota Hiace Commuter",
+          badge: "POPULER",
+          image: "https://mowonline.biz.id/gambarbebas/20260228-065110_2.jpg",
+          desc: "Van serbaguna yang sudah terbukti andal. Kapasitas besar dengan perawatan mudah, pilihan tepat untuk perjalanan rombongan dengan budget terjangkau namun tetap nyaman.",
+          features: [
+            "AC Double Blower",
+            "Kursi Reclining",
+            "Audio System",
+            "Port Charger",
+            "Kabin Luas",
+            "Bagasi Besar",
+          ],
+          services: [
+            "Driver Berpengalaman",
+            "BBM Tersedia",
+            "Air Mineral",
+            "Gratis Penjemputan Area Jember",
+            "Rute Fleksibel",
+          ],
+        },
+        alphard: {
+          title: "Toyota Alphard",
+          badge: "VVIP",
+          image: "https://mowonline.biz.id/gambarbebas/20260228-065110_5.jpg",
+          desc: "MPV premium untuk perjalanan bisnis dan kenangan istimewa. Menawarkan kemewahan dan kenyamanan maksimal dengan fitur hiburan lengkap untuk perjalanan yang tak terlupakan.",
+          features: [
+            "Captain Seat Premium",
+            "AC 4-Zone",
+            "Sunroof",
+            "JBL Sound System",
+            "Power Sliding Door",
+            "Leather Seat",
+            "Rear Entertainment",
+            "Wireless Charging",
+          ],
+          services: [
+            "Driver Profesional VVIP",
+            "BBM Premium",
+            "Snack & Minuman",
+            "Handuk Dingin",
+            "Gratis Penjemputan",
+            "Gratis WiFi",
+          ],
+        },
+        innova: {
+          title: "Toyota Innova Reborn",
+          badge: "BEST VALUE",
+          image: "https://mowonline.biz.id/gambarbebas/20260228-065110_4.jpg",
+          desc: "MPV keluarga terpercaya dengan nilai jual tinggi. Nyaman untuk perjalanan kota maupun jarak jauh. Pilihan tepat untuk keluarga yang menginginkan perjalanan praktis.",
+          features: [
+            "AC Double Blower",
+            "Touchscreen Display",
+            "Steering Switch",
+            "Port Charger USB",
+            "Kursi Empuk",
+            "Bagasi Cukup",
+          ],
+          services: [
+            "Driver Ramah",
+            "BBM Tersedia",
+            "Air Mineral",
+            "Penjemputan Area Jember",
+            "Rute Fleksibel",
+          ],
+        },
+        avanza: {
+          title: "Toyota Avanza / Xenia",
+          badge: "EKONOMIS",
+          image: "https://mowonline.biz.id/gambarbebas/20260228-065110_3.jpg",
+          desc: "Pilihan hemat dengan kenyamanan terjaga. Cocok untuk perjalanan ringkas dan praktis. Ideal untuk keluarga kecil atau perjalanan singkat dengan budget minimal.",
+          features: [
+            "AC Dingin",
+            "Audio System",
+            "Port Charger",
+            "Kursi Nyaman",
+            "Kabin Efisien",
+          ],
+          services: [
+            "Driver Ramah",
+            "BBM Tersedia",
+            "Air Mineral",
+            "Penjemputan Area Jember",
+          ],
+        },
+      };
+
+      // ===== MODAL FUNCTIONS =====
+      function openModal(type) {
+        var data = fleetData[type];
+        if (!data) return;
+
+        document.getElementById("modalTitle").textContent = data.title;
+        document.getElementById("modalBadge").textContent = data.badge;
+        document.getElementById("modalImgSrc").src = data.image;
+        document.getElementById("modalImgSrc").alt = data.title;
+        document.getElementById("modalDesc").textContent = data.desc;
+        document.getElementById("modalWA").href =
+          "https://wa.me/6285161090625?text=Halo, saya ingin booking " +
+          data.title;
+
+        // Features
+        var featuresHtml = "";
+        data.features.forEach(function (feature) {
+          featuresHtml +=
+            '<span class="feature-badge"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>' +
+            feature +
+            "</span>";
+        });
+        document.getElementById("modalFeatures").innerHTML = featuresHtml;
+
+        // Services
+        var servicesHtml = "";
+        data.services.forEach(function (service) {
+          servicesHtml +=
+            '<div class="service-item"><svg class="service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span class="text-grayLight text-sm">' +
+            service +
+            "</span></div>";
+        });
+        document.getElementById("modalServices").innerHTML = servicesHtml;
+
+        document.getElementById("fleetModal").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(event) {
+        if (event.target === document.getElementById("fleetModal")) {
+          document.getElementById("fleetModal").classList.remove("active");
+          document.body.style.overflow = "";
+        }
+      }
+
+      function closeModalBtn() {
+        document.getElementById("fleetModal").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeModalBtn();
+        }
+      });
+
+      // ===== TYPING EFFECT =====
+      var texts = [
+        "Bepergian Seperti Bangsawan",
+        "Nikmati Kemewahan Perjalanan",
+        "Perjalanan Nyaman & Aman",
+        "Pelayanan Pilihan",
+      ];
+      var textIndex = 0;
+      var charIndex = 0;
+      var isDeleting = false;
+      var el = document.getElementById("typingText");
+
+      function type() {
+        if (!el) return;
+        var current = texts[textIndex];
+
+        if (isDeleting) {
+          charIndex--;
+          el.textContent = current.substring(0, charIndex);
+          if (charIndex === 0) {
+            isDeleting = false;
+            textIndex = (textIndex + 1) % texts.length;
+            el.classList.remove("idle");
+            setTimeout(type, 400);
+          } else {
+            setTimeout(type, 35);
+          }
+        } else {
+          charIndex++;
+          el.textContent = current.substring(0, charIndex);
+          if (charIndex === current.length) {
+            isDeleting = true;
+            el.classList.add("idle");
+            setTimeout(type, 2500);
+          } else {
+            setTimeout(type, 70);
+          }
+        }
+      }
+
+      // ===== SCROLL REVEAL =====
+      function initReveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) e.target.classList.add("active");
+            });
+          },
+          { threshold: 0.1 },
+        );
+        reveals.forEach(function (r) {
+          obs.observe(r);
+        });
+      }
+
+      // ===== MOBILE MENU =====
+      function initMenu() {
+        var btn = document.getElementById("menuBtn");
+        var close = document.getElementById("closeMenu");
+        var menu = document.getElementById("mobileMenu");
+        if (btn && menu)
+          btn.onclick = function () {
+            menu.classList.add("active");
+          };
+        if (close && menu)
+          close.onclick = function () {
+            menu.classList.remove("active");
+          };
+        if (menu) {
+          menu.querySelectorAll("a").forEach(function (link) {
+            link.onclick = function () {
+              menu.classList.remove("active");
+            };
+          });
+        }
+      }
+
+      // ===== INIT =====
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setTimeout(type, 800);
+        } else if (el) {
+          el.textContent = texts[0];
+          el.classList.add("idle");
+        }
+        initReveal();
+        initMenu();
+      });
+    </script>
+  </body>
+</html>
